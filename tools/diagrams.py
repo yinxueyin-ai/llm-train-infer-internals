@@ -347,7 +347,7 @@ def verl_arch():
     f.box(40, 196, 250, 84, "AgentLoopWorker", ["多轮对话，调工具，算奖励"], "gray", mono=True)
     f.box(370, 196, 220, 84, "TransferQueue", ["存放所有张量"], "data", mono=True)
     f.box(670, 196, 250, 84, "GPU worker 组", ["BaseEngine：FSDP，Megatron 等"], "train")
-    f.box(40, 360, 250, 78, "推理副本", ["vLLM 或 SGLang"], "infer")
+    f.box(40, 360, 250, 78, "推理副本", ["vLLM，SGLang，TensorRT-LLM"], "infer")
     f.arrow((290, 87), (165, 87), (165, 193), label="派发 prompt", at=(165, 140), c="ctrl")
     f.arrow((670, 87), (795, 87), (795, 193), label="只下发 key", at=(795, 140), c="ctrl")
     f.arrow((290, 238), (367, 238), c="data")
