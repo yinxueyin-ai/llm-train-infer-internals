@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 372" width="960" height="372" role="img">
+<title>普通循环中 GPU 会等待 CPU；重叠循环中 CPU 在 GPU 计算时完成上一批收尾和下一批调度</title><defs><marker id="a-line" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#7d8896"/></marker><marker id="a-infer" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#4c94e6"/></marker><marker id="a-train" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#dd8f3e"/></marker><marker id="a-data" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#38b28b"/></marker><marker id="a-ctrl" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#9479e0"/></marker><marker id="a-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#6b7683"/></marker></defs>
+<rect x=".75" y=".75" width="958.5" height="370.5" rx="14" fill="#0d1117" stroke="#30363d"/>
+<text x="30" y="38" font-size="14.5" fill="#e6edf3" text-anchor="start" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">普通循环：GPU 等 CPU</text>
+<text x="30" y="77" font-size="13" fill="#9aa6b2" text-anchor="start" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">CPU</text>
+<rect x="80" y="52" width="850" height="40" rx="7" fill="#21262d" fill-opacity=".55"/>
+<text x="30" y="125" font-size="13" fill="#9aa6b2" text-anchor="start" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">GPU</text>
+<rect x="80" y="100" width="850" height="40" rx="7" fill="#21262d" fill-opacity=".55"/>
+<rect x="82" y="54" width="76" height="36" rx="6" fill="#241c3d" stroke="#9479e0" stroke-width="1.4"/>
+<text x="120.0" y="76.4" font-size="12.5" fill="#d5c8fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">组批 1</text>
+<rect x="160" y="102" width="126" height="36" rx="6" fill="#12263d" stroke="#4c94e6" stroke-width="1.4"/>
+<text x="223.0" y="124.4" font-size="12.5" fill="#b5d6fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">前向 1</text>
+<rect x="288" y="54" width="74" height="36" rx="6" fill="#0f2d25" stroke="#38b28b" stroke-width="1.4"/>
+<text x="325.0" y="76.4" font-size="12.5" fill="#a9e6d1" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">收尾 1</text>
+<rect x="364" y="54" width="76" height="36" rx="6" fill="#241c3d" stroke="#9479e0" stroke-width="1.4"/>
+<text x="402.0" y="76.4" font-size="12.5" fill="#d5c8fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">组批 2</text>
+<rect x="442" y="102" width="126" height="36" rx="6" fill="#12263d" stroke="#4c94e6" stroke-width="1.4"/>
+<text x="505.0" y="124.4" font-size="12.5" fill="#b5d6fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">前向 2</text>
+<rect x="570" y="54" width="74" height="36" rx="6" fill="#0f2d25" stroke="#38b28b" stroke-width="1.4"/>
+<text x="607.0" y="76.4" font-size="12.5" fill="#a9e6d1" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">收尾 2</text>
+<rect x="646" y="54" width="76" height="36" rx="6" fill="#241c3d" stroke="#9479e0" stroke-width="1.4"/>
+<text x="684.0" y="76.4" font-size="12.5" fill="#d5c8fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">组批 3</text>
+<rect x="724" y="102" width="126" height="36" rx="6" fill="#12263d" stroke="#4c94e6" stroke-width="1.4"/>
+<text x="787.0" y="124.4" font-size="12.5" fill="#b5d6fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">前向 3</text>
+<rect x="852" y="54" width="74" height="36" rx="6" fill="#0f2d25" stroke="#38b28b" stroke-width="1.4"/>
+<text x="889.0" y="76.4" font-size="12.5" fill="#a9e6d1" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">收尾 3</text>
+<text x="30" y="194" font-size="14.5" fill="#e6edf3" text-anchor="start" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">重叠循环：CPU 的工作藏在 GPU 计算时间里</text>
+<text x="30" y="233" font-size="13" fill="#9aa6b2" text-anchor="start" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">CPU</text>
+<rect x="80" y="208" width="850" height="40" rx="7" fill="#21262d" fill-opacity=".55"/>
+<text x="30" y="281" font-size="13" fill="#9aa6b2" text-anchor="start" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">GPU</text>
+<rect x="80" y="256" width="850" height="40" rx="7" fill="#21262d" fill-opacity=".55"/>
+<rect x="82" y="210" width="76" height="36" rx="6" fill="#241c3d" stroke="#9479e0" stroke-width="1.4"/>
+<text x="120.0" y="232.4" font-size="12.5" fill="#d5c8fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">组批 1</text>
+<rect x="160" y="258" width="124" height="36" rx="6" fill="#12263d" stroke="#4c94e6" stroke-width="1.4"/>
+<text x="222.0" y="280.4" font-size="12.5" fill="#b5d6fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">前向 1</text>
+<rect x="218" y="210" width="62" height="36" rx="6" fill="#241c3d" stroke="#9479e0" stroke-width="1.4"/>
+<text x="249.0" y="232.2" font-size="12" fill="#d5c8fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">组批 2</text>
+<rect x="287" y="258" width="124" height="36" rx="6" fill="#12263d" stroke="#4c94e6" stroke-width="1.4"/>
+<text x="349.0" y="280.4" font-size="12.5" fill="#b5d6fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">前向 2</text>
+<rect x="289" y="210" width="54" height="36" rx="6" fill="#0f2d25" stroke="#38b28b" stroke-width="1.4"/>
+<text x="316.0" y="232.2" font-size="12" fill="#a9e6d1" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">收尾1</text>
+<rect x="345" y="210" width="62" height="36" rx="6" fill="#241c3d" stroke="#9479e0" stroke-width="1.4"/>
+<text x="376.0" y="232.2" font-size="12" fill="#d5c8fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">组批 3</text>
+<rect x="414" y="258" width="124" height="36" rx="6" fill="#12263d" stroke="#4c94e6" stroke-width="1.4"/>
+<text x="476.0" y="280.4" font-size="12.5" fill="#b5d6fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">前向 3</text>
+<rect x="416" y="210" width="54" height="36" rx="6" fill="#0f2d25" stroke="#38b28b" stroke-width="1.4"/>
+<text x="443.0" y="232.2" font-size="12" fill="#a9e6d1" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">收尾2</text>
+<rect x="472" y="210" width="62" height="36" rx="6" fill="#241c3d" stroke="#9479e0" stroke-width="1.4"/>
+<text x="503.0" y="232.2" font-size="12" fill="#d5c8fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">组批 4</text>
+<rect x="541" y="258" width="124" height="36" rx="6" fill="#12263d" stroke="#4c94e6" stroke-width="1.4"/>
+<text x="603.0" y="280.4" font-size="12.5" fill="#b5d6fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">前向 4</text>
+<rect x="543" y="210" width="54" height="36" rx="6" fill="#0f2d25" stroke="#38b28b" stroke-width="1.4"/>
+<text x="570.0" y="232.2" font-size="12" fill="#a9e6d1" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">收尾3</text>
+<rect x="599" y="210" width="62" height="36" rx="6" fill="#241c3d" stroke="#9479e0" stroke-width="1.4"/>
+<text x="630.0" y="232.2" font-size="12" fill="#d5c8fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">组批 5</text>
+<rect x="668" y="258" width="124" height="36" rx="6" fill="#12263d" stroke="#4c94e6" stroke-width="1.4"/>
+<text x="730.0" y="280.4" font-size="12.5" fill="#b5d6fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">前向 5</text>
+<rect x="670" y="210" width="54" height="36" rx="6" fill="#0f2d25" stroke="#38b28b" stroke-width="1.4"/>
+<text x="697.0" y="232.2" font-size="12" fill="#a9e6d1" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">收尾4</text>
+<rect x="726" y="210" width="62" height="36" rx="6" fill="#241c3d" stroke="#9479e0" stroke-width="1.4"/>
+<text x="757.0" y="232.2" font-size="12" fill="#d5c8fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">组批 6</text>
+<rect x="795" y="258" width="124" height="36" rx="6" fill="#12263d" stroke="#4c94e6" stroke-width="1.4"/>
+<text x="857.0" y="280.4" font-size="12.5" fill="#b5d6fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">前向 6</text>
+<text x="480" y="326" font-size="12.5" fill="#9aa6b2" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">组批 2 时，批次 1 的 token 还没算出来。下一批只记录“去 GPU 的哪个位置取”，所以不用等。</text>
+<text x="480" y="348" font-size="12" fill="#9aa6b2" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">示意图，长度不代表实测时间。</text>
+</svg>

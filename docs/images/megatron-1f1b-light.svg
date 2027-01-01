@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" role="img">
+<title>1F1B 流水线时间表：4 段、6 个 micro-batch，先预热前向，再一前一反，最后收尾反向</title><defs><marker id="a-line" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#7b8794"/></marker><marker id="a-infer" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#3b82d6"/></marker><marker id="a-train" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#d9822b"/></marker><marker id="a-data" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#2a9d78"/></marker><marker id="a-ctrl" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#7c5cd0"/></marker><marker id="a-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#94a0ae"/></marker></defs>
+<rect x=".75" y=".75" width="958.5" height="318.5" rx="14" fill="#ffffff" stroke="#d8dee6"/>
+<text x="30" y="36" font-size="14.5" fill="#1f2733" text-anchor="start" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">1F1B 时间表：4 段流水线，6 个 micro-batch</text>
+<text x="30" y="91" font-size="13" fill="#5b6675" text-anchor="start" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">第 0 段</text>
+<rect x="110" y="66" width="756.0" height="40" rx="7" fill="#e6eaef" fill-opacity=".55"/>
+<text x="30" y="141" font-size="13" fill="#5b6675" text-anchor="start" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">第 1 段</text>
+<rect x="110" y="116" width="756.0" height="40" rx="7" fill="#e6eaef" fill-opacity=".55"/>
+<text x="30" y="191" font-size="13" fill="#5b6675" text-anchor="start" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">第 2 段</text>
+<rect x="110" y="166" width="756.0" height="40" rx="7" fill="#e6eaef" fill-opacity=".55"/>
+<text x="30" y="241" font-size="13" fill="#5b6675" text-anchor="start" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">第 3 段</text>
+<rect x="110" y="216" width="756.0" height="40" rx="7" fill="#e6eaef" fill-opacity=".55"/>
+<rect x="111.5" y="68" width="39" height="36" rx="6" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="131.0" y="90.5" font-size="13" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">F1</text>
+<rect x="153.5" y="68" width="39" height="36" rx="6" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="173.0" y="90.5" font-size="13" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">F2</text>
+<rect x="153.5" y="118" width="39" height="36" rx="6" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="173.0" y="140.6" font-size="13" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">F1</text>
+<rect x="195.5" y="68" width="39" height="36" rx="6" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="215.0" y="90.5" font-size="13" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">F3</text>
+<rect x="195.5" y="118" width="39" height="36" rx="6" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="215.0" y="140.6" font-size="13" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">F2</text>
+<rect x="195.5" y="168" width="39" height="36" rx="6" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="215.0" y="190.6" font-size="13" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">F1</text>
+<rect x="237.5" y="68" width="39" height="36" rx="6" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="257.0" y="90.5" font-size="13" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">F4</text>
+<rect x="237.5" y="118" width="39" height="36" rx="6" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="257.0" y="140.6" font-size="13" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">F3</text>
+<rect x="237.5" y="168" width="39" height="36" rx="6" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="257.0" y="190.6" font-size="13" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">F2</text>
+<rect x="237.5" y="218" width="39" height="36" rx="6" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="257.0" y="240.6" font-size="13" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">F1</text>
+<rect x="279.5" y="218" width="39" height="36" rx="6" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="299.0" y="240.6" font-size="13" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">B1</text>
+<rect x="321.5" y="168" width="39" height="36" rx="6" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="341.0" y="190.6" font-size="13" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">B1</text>
+<rect x="321.5" y="218" width="39" height="36" rx="6" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="341.0" y="240.6" font-size="13" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">F2</text>
+<rect x="363.5" y="118" width="39" height="36" rx="6" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="383.0" y="140.6" font-size="13" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">B1</text>
+<rect x="363.5" y="168" width="39" height="36" rx="6" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="383.0" y="190.6" font-size="13" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">F3</text>
+<rect x="363.5" y="218" width="39" height="36" rx="6" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="383.0" y="240.6" font-size="13" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">B2</text>
+<rect x="405.5" y="68" width="39" height="36" rx="6" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="425.0" y="90.5" font-size="13" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">B1</text>
+<rect x="405.5" y="118" width="39" height="36" rx="6" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="425.0" y="140.6" font-size="13" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">F4</text>
+<rect x="405.5" y="168" width="39" height="36" rx="6" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="425.0" y="190.6" font-size="13" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">B2</text>
+<rect x="405.5" y="218" width="39" height="36" rx="6" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="425.0" y="240.6" font-size="13" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">F3</text>
+<rect x="447.5" y="68" width="39" height="36" rx="6" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="467.0" y="90.5" font-size="13" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">F5</text>
+<rect x="447.5" y="118" width="39" height="36" rx="6" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="467.0" y="140.6" font-size="13" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">B2</text>
+<rect x="447.5" y="168" width="39" height="36" rx="6" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="467.0" y="190.6" font-size="13" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">F4</text>
+<rect x="447.5" y="218" width="39" height="36" rx="6" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="467.0" y="240.6" font-size="13" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">B3</text>
+<rect x="489.5" y="68" width="39" height="36" rx="6" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="509.0" y="90.5" font-size="13" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">B2</text>
+<rect x="489.5" y="118" width="39" height="36" rx="6" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="509.0" y="140.6" font-size="13" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">F5</text>
+<rect x="489.5" y="168" width="39" height="36" rx="6" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="509.0" y="190.6" font-size="13" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">B3</text>
+<rect x="489.5" y="218" width="39" height="36" rx="6" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="509.0" y="240.6" font-size="13" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">F4</text>
+<rect x="531.5" y="68" width="39" height="36" rx="6" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="551.0" y="90.5" font-size="13" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">F6</text>
+<rect x="531.5" y="118" width="39" height="36" rx="6" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="551.0" y="140.6" font-size="13" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">B3</text>
+<rect x="531.5" y="168" width="39" height="36" rx="6" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="551.0" y="190.6" font-size="13" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">F5</text>
+<rect x="531.5" y="218" width="39" height="36" rx="6" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="551.0" y="240.6" font-size="13" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">B4</text>
+<rect x="573.5" y="68" width="39" height="36" rx="6" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="593.0" y="90.5" font-size="13" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">B3</text>
+<rect x="573.5" y="118" width="39" height="36" rx="6" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="593.0" y="140.6" font-size="13" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">F6</text>
+<rect x="573.5" y="168" width="39" height="36" rx="6" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="593.0" y="190.6" font-size="13" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">B4</text>
+<rect x="573.5" y="218" width="39" height="36" rx="6" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="593.0" y="240.6" font-size="13" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">F5</text>
+<rect x="615.5" y="118" width="39" height="36" rx="6" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="635.0" y="140.6" font-size="13" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">B4</text>
+<rect x="615.5" y="168" width="39" height="36" rx="6" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="635.0" y="190.6" font-size="13" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">F6</text>
+<rect x="615.5" y="218" width="39" height="36" rx="6" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="635.0" y="240.6" font-size="13" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">B5</text>
+<rect x="657.5" y="68" width="39" height="36" rx="6" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="677.0" y="90.5" font-size="13" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">B4</text>
+<rect x="657.5" y="168" width="39" height="36" rx="6" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="677.0" y="190.6" font-size="13" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">B5</text>
+<rect x="657.5" y="218" width="39" height="36" rx="6" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="677.0" y="240.6" font-size="13" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">F6</text>
+<rect x="699.5" y="118" width="39" height="36" rx="6" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="719.0" y="140.6" font-size="13" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">B5</text>
+<rect x="699.5" y="218" width="39" height="36" rx="6" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="719.0" y="240.6" font-size="13" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">B6</text>
+<rect x="741.5" y="68" width="39" height="36" rx="6" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="761.0" y="90.5" font-size="13" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">B5</text>
+<rect x="741.5" y="168" width="39" height="36" rx="6" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="761.0" y="190.6" font-size="13" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">B6</text>
+<rect x="783.5" y="118" width="39" height="36" rx="6" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="803.0" y="140.6" font-size="13" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">B6</text>
+<rect x="825.5" y="68" width="39" height="36" rx="6" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="845.0" y="90.5" font-size="13" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">B6</text>
+<path d="M110 276L866 276" fill="none" stroke="#7b8794" stroke-width="1.7" marker-end="url(#a-line)"/>
+<text x="866" y="298" font-size="12" fill="#5b6675" text-anchor="end" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">时间</text>
+<rect x="110" y="286" width="22" height="18" rx="4" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="121.0" y="298.9" font-size="11" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">F</text>
+<text x="140" y="299" font-size="12" fill="#5b6675" text-anchor="start" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">前向</text>
+<rect x="190" y="286" width="22" height="18" rx="4" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="201.0" y="298.9" font-size="11" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">B</text>
+<text x="220" y="299" font-size="12" fill="#5b6675" text-anchor="start" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">反向</text>
+<text x="275" y="299" font-size="12" fill="#5b6675" text-anchor="start" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">空白是流水线气泡。假设前向和反向耗时相同。</text>
+</svg>

@@ -1,23 +1,15 @@
 # 对比二：一步 RL 训练，从头到尾
 
-这一篇把五个框架串起来，看一步 GRPO 或 PPO 里数据和权重怎么流动，以及 slime 和 verl 在每个环节的选择。
+这一篇把前面的框架串起来，看一步 GRPO 或 PPO 里数据和权重怎么流动，以及 slime 和 verl 在每个环节的选择。
 
 ## 全景
 
-```mermaid
-flowchart LR
-    P[prompt] --> R
-    subgraph 推理
-        R[vLLM / SGLang<br/>生成 token 和 log prob]
-    end
-    R --> W[算奖励]
-    W --> D[组 batch, 归一化奖励]
-    D --> L[重算 log prob<br/>算优势]
-    subgraph 训练
-        L --> T[Megatron / FSDP<br/>前向, 反向, 更新]
-    end
-    T -->|权重同步| R
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/rl-step-dark.svg">
+    <img alt="一步 RL：生成、算奖励、组 batch、算优势、训练，新权重回到推理引擎" src="images/rl-step-light.svg">
+  </picture>
+</p>
 
 | 环节 | slime | verl |
 | --- | --- | --- |
@@ -74,6 +66,8 @@ flowchart LR
 | 冻结，恢复后重算前缀 | `retract` | `keep`，清缓存 | 引擎自己提供 |
 | 等全部跑完 | 无同名模式 | `wait` | |
 
+TensorRT-LLM 只有第一种：[`AsyncLLM.pause_generation`](https://github.com/NVIDIA/TensorRT-LLM/blob/4d56ff64f9b96cd56f3effe10a6750effc82b409/tensorrt_llm/llmapi/async_llm.py#L157-L165) 中止全部请求并等引擎空闲。
+
 为什么旧 KV 是问题：KV 是旧权重算出来的。用新权重接着生成，得到的分布既不是旧策略也不是新策略。而前缀缓存会让这个问题扩散：系统提示词的旧 KV 会被后来所有请求命中。所以默认都会清，slime 只在训推分卡时才允许关掉。
 
 ### 第 3、4 步：传输
@@ -81,9 +75,10 @@ flowchart LR
 | | 共卡 | 分开部署 |
 | --- | --- | --- |
 | slime | CUDA IPC，传句柄不传数据 | NCCL 广播，每个 PP 段各发各的 |
-| verl | 同进程组内直接写入 | checkpoint engine，多种后端 |
+| verl | CUDA IPC，vLLM、SGLang、TensorRT-LLM 都是 | checkpoint engine，多种后端 |
 | vLLM 原生 | [`ipc_engine.py`](https://github.com/vllm-project/vllm/blob/2bd4b40edc0d99aff90c8cb5eb1e98f8824eab68/vllm/distributed/weight_transfer/ipc_engine.py) | [`nccl_engine.py`](https://github.com/vllm-project/vllm/blob/2bd4b40edc0d99aff90c8cb5eb1e98f8824eab68/vllm/distributed/weight_transfer/nccl_engine.py) |
 | SGLang 原生 | `update_weights_from_tensor` | `update_weights_from_distributed` |
+| TensorRT-LLM 原生 | [`WorkerExtension.update_weights`](https://github.com/NVIDIA/TensorRT-LLM/blob/4d56ff64f9b96cd56f3effe10a6750effc82b409/tensorrt_llm/llmapi/rlhf_utils.py#L436-L523) | 没有读到对应的接口 |
 
 元数据和张量总是分开走：名字、形状、类型走 RPC，张量走高速通道。接收方必须先知道形状才能准备好缓冲区，而广播是集合操作，两边要同时进入，所以通常是 RPC 发出后不等返回就开始广播。
 
@@ -91,15 +86,12 @@ flowchart LR
 
 训练权重、优化器状态、推理权重、KV 不能同时放下，所以顺序很重要：
 
-```mermaid
-flowchart LR
-    A[生成结束<br/>释放 KV 和推理权重] --> B[训练<br/>加载模型和优化器]
-    B --> C[挪走优化器等]
-    C --> D[恢复推理权重显存]
-    D --> E[同步权重]
-    E --> F[挪走训练权重]
-    F --> G[最后才分配 KV]
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/gpu-memory-dark.svg">
+    <img alt="训推共卡时，推理权重、KV、训练权重、优化器状态在各阶段是否占用显存" src="images/gpu-memory-light.svg">
+  </picture>
+</p>
 
 这就是推理引擎都把 `weights` 和 `kv_cache` 分成两个标签分别恢复的原因。具体哪些步骤会执行，取决于各框架的 offload 配置。
 
@@ -109,3 +101,11 @@ flowchart LR
 - verl 把它包在 [`BaseEngine`](https://github.com/verl-project/verl/blob/5444681aca8382dab4839aa9dfced1d44dcd6893/verl/workers/engine/base.py#L29-L327) 后面，和 FSDP 共用一套接口。换后端容易，但每个后端都要写适配层。
 
 选哪个，取决于更需要极致使用一个后端，还是需要在多个后端之间切换。
+
+---
+
+<div align="center">
+
+← [slime](05-slime.md) &nbsp;·&nbsp; [目录](../README.md)
+
+</div>

@@ -6,21 +6,12 @@ vLLM 的主线可以用一句话概括：**调度器不区分 prefill 和 decode
 
 ## 1. 进程结构
 
-```mermaid
-flowchart LR
-    subgraph P0[前端进程]
-        API[HTTP 服务] --> AL[AsyncLLM<br/>分词, 反分词, 停止词]
-    end
-    subgraph P1[EngineCore 进程]
-        IO[收发线程] <--> Q[输入和输出队列]
-        Q <--> LOOP[run_busy_loop<br/>调度器和 KV 管理]
-    end
-    subgraph P2[每张卡一个 Worker 进程]
-        W[GPUModelRunner<br/>前向和采样]
-    end
-    AL <-->|ZMQ| IO
-    LOOP <-->|共享内存 MessageQueue| W
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/vllm-process-dark.svg">
+    <img alt="vLLM 进程结构：前端进程、EngineCore 进程、每张卡一个 Worker 进程" src="images/vllm-process-light.svg">
+  </picture>
+</p>
 
 - 前端：[`AsyncLLM`](https://github.com/vllm-project/vllm/blob/2bd4b40edc0d99aff90c8cb5eb1e98f8824eab68/vllm/v1/engine/async_llm.py#L111-L1629)。它的 [`AsyncLLM._run_output_handler`](https://github.com/vllm-project/vllm/blob/2bd4b40edc0d99aff90c8cb5eb1e98f8824eab68/vllm/v1/engine/async_llm.py#L908-L1005) 是一个后台任务，不断取引擎输出、反分词、分发给各个请求。
 - 引擎进程：[`EngineCoreProc`](https://github.com/vllm-project/vllm/blob/2bd4b40edc0d99aff90c8cb5eb1e98f8824eab68/vllm/v1/engine/core.py#L1401-L2775)，主循环是 [`EngineCoreProc.run_busy_loop`](https://github.com/vllm-project/vllm/blob/2bd4b40edc0d99aff90c8cb5eb1e98f8824eab68/vllm/v1/engine/core.py#L1908-L1919)：先处理新请求和控制命令，再走一步引擎。
@@ -32,19 +23,12 @@ flowchart LR
 
 [`EngineCore.step`](https://github.com/vllm-project/vllm/blob/2bd4b40edc0d99aff90c8cb5eb1e98f8824eab68/vllm/v1/engine/core.py#L708-L738) 是最容易懂的版本：
 
-```mermaid
-sequenceDiagram
-    participant C as EngineCore
-    participant S as Scheduler
-    participant W as Worker
-    C->>S: schedule()
-    S-->>C: SchedulerOutput（每个请求这一步算几个 token）
-    C->>W: execute_model（不阻塞）
-    C->>S: 计算语法约束的 bitmask
-    C->>W: sample_tokens
-    W-->>C: ModelRunnerOutput
-    C->>S: update_from_output（追加 token, 判断停止, 释放 KV）
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/vllm-step-dark.svg">
+    <img alt="vLLM EngineCore.step 的时序" src="images/vllm-step-light.svg">
+  </picture>
+</p>
 
 前向和采样拆成两次调用，是为了让结构化输出的掩码计算和 GPU 前向同时进行。
 
@@ -138,3 +122,11 @@ sequenceDiagram
 ## 没有读的部分
 
 投机解码的细节、KV connector 和 PD 分离、LoRA、多模态、编译相关的图优化。
+
+---
+
+<div align="center">
+
+[目录](../README.md) &nbsp;·&nbsp; [SGLang](03-sglang.md) →
+
+</div>

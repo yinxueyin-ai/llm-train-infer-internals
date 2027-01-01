@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 290" width="960" height="290" role="img">
+<title>一步 RL：生成、算奖励、组 batch、算优势、训练，新权重回到推理引擎</title><defs><marker id="a-line" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#7b8794"/></marker><marker id="a-infer" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#3b82d6"/></marker><marker id="a-train" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#d9822b"/></marker><marker id="a-data" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#2a9d78"/></marker><marker id="a-ctrl" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#7c5cd0"/></marker><marker id="a-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#94a0ae"/></marker></defs>
+<rect x=".75" y=".75" width="958.5" height="288.5" rx="14" fill="#ffffff" stroke="#d8dee6"/>
+<rect x="30" y="40" width="200" height="150" rx="13" fill="#e8f1fd" fill-opacity=".38" stroke="#3b82d6" stroke-opacity=".55" stroke-width="1.1"/>
+<text x="45" y="63" font-size="13" fill="#164a86" text-anchor="start" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">推理</text>
+<rect x="48" y="82" width="164" height="88" rx="9" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="130.0" y="113.1" font-size="14.5" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">生成回答</text>
+<text x="130.0" y="132.1" font-size="12" fill="#5b6675" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">vLLM，SGLang</text>
+<text x="130.0" y="150.1" font-size="12" fill="#5b6675" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">输出 token 和 log prob</text>
+<rect x="282" y="92" width="130" height="68" rx="9" fill="#f3f5f8" stroke="#94a0ae" stroke-width="1.4"/>
+<text x="347.0" y="122.1" font-size="14.5" fill="#3a4552" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">算奖励</text>
+<text x="347.0" y="141.1" font-size="12" fill="#5b6675" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">规则或模型</text>
+<rect x="464" y="92" width="130" height="68" rx="9" fill="#e3f5ee" stroke="#2a9d78" stroke-width="1.4"/>
+<text x="529.0" y="122.1" font-size="14.5" fill="#0f5c44" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">组 batch</text>
+<text x="529.0" y="141.1" font-size="12" fill="#5b6675" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">归一化奖励</text>
+<rect x="646" y="40" width="284" height="150" rx="13" fill="#fdf0e1" fill-opacity=".38" stroke="#d9822b" stroke-opacity=".55" stroke-width="1.1"/>
+<text x="661" y="63" font-size="13" fill="#874508" text-anchor="start" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">训练</text>
+<rect x="662" y="82" width="118" height="88" rx="9" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="721.0" y="122.1" font-size="14.5" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">算优势</text>
+<text x="721.0" y="141.1" font-size="12" fill="#5b6675" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">重算 log prob</text>
+<rect x="800" y="82" width="118" height="88" rx="9" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="859.0" y="113.1" font-size="14.5" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">更新模型</text>
+<text x="859.0" y="132.1" font-size="12" fill="#5b6675" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">Megatron</text>
+<text x="859.0" y="150.1" font-size="12" fill="#5b6675" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">FSDP</text>
+<path d="M212 126L279 126" fill="none" stroke="#7b8794" stroke-width="1.7" marker-end="url(#a-line)"/>
+<path d="M412 126L461 126" fill="none" stroke="#7b8794" stroke-width="1.7" marker-end="url(#a-line)"/>
+<path d="M594 126L659 126" fill="none" stroke="#7b8794" stroke-width="1.7" marker-end="url(#a-line)"/>
+<path d="M780 126L797 126" fill="none" stroke="#7b8794" stroke-width="1.7" marker-end="url(#a-line)"/>
+<path d="M859 170L859 229Q859 238 850 238L139 238Q130 238 130 229L130 173" fill="none" stroke="#d9822b" stroke-width="1.7" marker-end="url(#a-train)"/>
+<rect x="388.9" y="228" width="212.2" height="20" rx="5" fill="#ffffff"/>
+<text x="495" y="242.3" font-size="12" fill="#874508" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">权重同步：先处理旧 KV，再传新权重</text>
+</svg>

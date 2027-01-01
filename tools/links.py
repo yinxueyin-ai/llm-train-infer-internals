@@ -57,6 +57,22 @@ def rust_symbols(path):
     return table
 
 
+@functools.lru_cache(maxsize=None)
+def cpp_symbols(path):
+    """C++ 只支持顶层的 class / struct 定义，结束行取顶格的 `};`。"""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    table = {}
+    for i, line in enumerate(lines):
+        m = re.match(r"(?:class|struct)\s+(\w+)[^;]*$", line)
+        if m:
+            table[m[1]] = (i + 1, next(j for j in range(i, len(lines)) if lines[j].startswith("};")) + 1)
+    return table
+
+
+def symbols(path):
+    return {".py": python_symbols, ".rs": rust_symbols}.get(path.suffix, cpp_symbols)(path)
+
+
 def resolve(src, directory, path, text):
     """返回 (起, 止)；整文件链接返回 None；找不到抛 LookupError。"""
     file = src / directory / path
@@ -64,7 +80,7 @@ def resolve(src, directory, path, text):
         raise LookupError("文件不存在")
     if text == file.name or text == path:
         return None
-    table = python_symbols(file) if file.suffix == ".py" else rust_symbols(file)
+    table = symbols(file)
     if text not in table:
         raise LookupError("符号不存在")
     return table[text]

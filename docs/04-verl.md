@@ -1,33 +1,18 @@
 # verl：单驱动进程加可插拔后端的 RL 框架
 
-verl 的思路是：用一个普通的 Python 进程写出 PPO 的流程，看起来像单机代码；真正的计算分发给很多 GPU worker。训练后端（FSDP、Megatron 等）和推理后端（vLLM、SGLang 等）都可以换。
+verl 的思路是：用一个普通的 Python 进程写出 PPO 的流程，看起来像单机代码；真正的计算分发给很多 GPU worker。训练后端（FSDP、Megatron 等）和推理后端（vLLM、SGLang、[TensorRT-LLM](08-tensorrt-llm.md#6-给-rl-用的接口)）都可以换。
 
-提醒一点：这个版本的结构和网上多数教程不同。原来的 `RayPPOTrainer` 已经移除，现在是 `trainer/ppo/v1/` 下的一组 trainer，数据也不再经过驱动进程。
+> [!NOTE]
+> 这个版本的结构和网上多数教程不同。原来的 `RayPPOTrainer` 已经移除，现在是 `trainer/ppo/v1/` 下的一组 trainer，数据也不再经过驱动进程。
 
 ## 1. 总体结构
 
-```mermaid
-flowchart TB
-    subgraph DR[驱动进程]
-        TR[PPOTrainer<br/>只拿到元数据 KVBatchMeta]
-    end
-    TQ[(TransferQueue<br/>存放所有张量)]
-    subgraph AL[AgentLoopWorker 若干]
-        A[多轮对话, 调工具, 算奖励]
-    end
-    subgraph RO[推理副本]
-        V[vLLM 或 SGLang]
-    end
-    subgraph GW[GPU worker 组]
-        E[BaseEngine<br/>FSDP / Megatron 等]
-    end
-    TR -->|派发 prompt| AL
-    A <-->|token 进, token 出| V
-    A -->|写轨迹| TQ
-    TR -->|下发 keys| GW
-    E <-->|按 key 取张量, 写回结果| TQ
-    GW -->|checkpoint engine 同步权重| RO
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/verl-arch-dark.svg">
+    <img alt="verl 总体结构：驱动进程只传元数据，张量都放在 TransferQueue" src="images/verl-arch-light.svg">
+  </picture>
+</p>
 
 入口 [`main_ppo.py`](https://github.com/verl-project/verl/blob/5444681aca8382dab4839aa9dfced1d44dcd6893/verl/trainer/main_ppo.py) 初始化 TransferQueue，再按 `trainer.v1.trainer_mode` 选择 trainer。
 
@@ -35,17 +20,12 @@ flowchart TB
 
 [`PPOTrainer._step_once`](https://github.com/verl-project/verl/blob/5444681aca8382dab4839aa9dfced1d44dcd6893/verl/trainer/ppo/v1/trainer_base.py#L711-L763) 几乎就是算法伪代码：
 
-```mermaid
-flowchart TD
-    A[从回放区取一批完整轨迹] --> B[可选: 共卡的奖励模型打分]
-    B --> C[_compute_old_log_prob<br/>用当前 actor 重算 log prob]
-    C --> D[可选: _compute_ref_log_prob]
-    D --> E[可选: _compute_values]
-    E --> F[_compute_advantage]
-    F --> G[可选: _update_critic]
-    G --> H[_update_actor<br/>过了 critic 预热期才做]
-    H --> I[on_step_end: 同步权重]
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/verl-step-dark.svg">
+    <img alt="verl 一步 PPO：取样本、算 log prob、参考 log prob、价值、优势、更新 critic、更新 actor、同步权重" src="images/verl-step-light.svg">
+  </picture>
+</p>
 
 每一步都是同一个模式：驱动进程把 keys 发给 worker 组，worker 从 TransferQueue 取自己那份张量，算完把新字段写回去。
 
@@ -108,7 +88,7 @@ worker 分两层：[`TrainingWorker`](https://github.com/verl-project/verl/blob/
 **共卡，默认的 `naive`**：
 
 1. 恢复推理引擎的权重显存，此时 KV 还没有分配。
-2. 训练引擎逐个张量产出 HF 格式的权重，直接写进推理引擎。
+2. 训练引擎逐个张量产出 HF 格式的权重，同一张卡上的推理进程通过 CUDA IPC 句柄读取，不经过网络（设备不支持 IPC 时，vLLM 路径退回共享内存）。
 3. 训练模型挪到 CPU。
 4. 最后才恢复 KV 缓存。
 
@@ -116,20 +96,23 @@ worker 分两层：[`TrainingWorker`](https://github.com/verl-project/verl/blob/
 
 **分离部署**：走 [`CheckpointEngine`](https://github.com/verl-project/verl/blob/5444681aca8382dab4839aa9dfced1d44dcd6893/verl/checkpoint_engine/base.py#L127-L254)，后端有 NCCL、NIXL、Mooncake 等。流程在 [`CheckpointEngineManager.submit_update`](https://github.com/verl-project/verl/blob/5444681aca8382dab4839aa9dfced1d44dcd6893/verl/checkpoint_engine/base.py#L981-L1025)：
 
-```mermaid
-sequenceDiagram
-    participant M as 管理者
-    participant T as 训练 worker
-    participant R as 推理副本
-    M->>R: 中止请求, 释放 KV
-    M->>T: 建立传输组
-    M->>R: 建立传输组
-    T->>R: 发送权重
-    M->>R: 恢复 KV, 恢复生成
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/verl-sync-dark.svg">
+    <img alt="verl 分离部署时的权重同步时序" src="images/verl-sync-light.svg">
+  </picture>
+</p>
 
 这是耦合型后端的顺序。支持“先发布再消费”的后端，可以先把权重发布出去，最后才中止请求，停顿更短。
 
 ## 没有读的部分
 
 各 checkpoint engine 后端内部、TransferQueue 自身的实现、蒸馏、LoRA 细节、NPU 适配。
+
+---
+
+<div align="center">
+
+← [Megatron-LM](01-megatron.md) &nbsp;·&nbsp; [目录](../README.md) &nbsp;·&nbsp; [slime](05-slime.md) →
+
+</div>

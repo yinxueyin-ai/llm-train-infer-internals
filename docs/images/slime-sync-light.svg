@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="960" height="410" role="img">
+<title>slime 分开部署时的权重同步时序</title><defs><marker id="a-line" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#7b8794"/></marker><marker id="a-infer" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#3b82d6"/></marker><marker id="a-train" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#d9822b"/></marker><marker id="a-data" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#2a9d78"/></marker><marker id="a-ctrl" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#7c5cd0"/></marker><marker id="a-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#94a0ae"/></marker></defs>
+<rect x=".75" y=".75" width="958.5" height="408.5" rx="14" fill="#ffffff" stroke="#d8dee6"/>
+<line x1="150" y1="64" x2="150" y2="356.2" stroke="#7b8794" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="82.83" y="24" width="134.34" height="40" rx="9" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="150.0" y="49.1" font-size="14.5" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">训练侧 rank 0</text>
+<line x1="450" y1="64" x2="450" y2="356.2" stroke="#7b8794" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="352.96" y="24" width="194.08" height="40" rx="9" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="450.0" y="49.1" font-size="14.5" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">每个 PP 段的发送 rank</text>
+<line x1="800" y1="64" x2="800" y2="356.2" stroke="#7b8794" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="740.08" y="24" width="119.84" height="40" rx="9" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="800.0" y="49.1" font-size="14.5" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">SGLang 引擎</text>
+<path d="M150 112L797 112" fill="none" stroke="#7c5cd0" stroke-width="1.7" marker-end="url(#a-ctrl)"/>
+<rect x="382.6" y="90" width="184.8" height="20" rx="5" fill="#ffffff"/>
+<text x="475.0" y="104.3" font-size="12" fill="#1f2733" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">暂停生成：abort 或 in_place</text>
+<circle cx="66" cy="112" r="11" fill="#94a0ae"/>
+<text x="66" y="116.3" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">1</text>
+<path d="M150 156L797 156" fill="none" stroke="#7c5cd0" stroke-width="1.7" marker-end="url(#a-ctrl)"/>
+<rect x="395.6" y="134" width="158.9" height="20" rx="5" fill="#ffffff"/>
+<text x="475.0" y="148.3" font-size="12" fill="#1f2733" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">清 KV 缓存（本次需要时）</text>
+<circle cx="66" cy="156" r="11" fill="#94a0ae"/>
+<text x="66" y="160.3" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">2</text>
+<rect x="88" y="168" width="774" height="134" rx="9" fill="#f3f5f8" fill-opacity=".55" stroke="#94a0ae" stroke-dasharray="4 4" stroke-opacity=".7"/>
+<text x="162" y="185" font-size="12" fill="#5b6675" text-anchor="start" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">逐桶：先普通参数，再专家参数</text>
+<path d="M450 191L473 191Q482 191 482 200L482 200Q482 209 473 209L453 209" fill="none" stroke="#d9822b" stroke-width="1.7" marker-end="url(#a-train)"/>
+<text x="492" y="204" font-size="12.5" fill="#1f2733" text-anchor="start" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">收齐 TP 切片，转成 HF 格式</text>
+<circle cx="66" cy="200" r="11" fill="#94a0ae"/>
+<text x="66" y="204.3" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">3</text>
+<path d="M450 244L797 244" fill="none" stroke="#2a9d78" stroke-width="1.7" marker-end="url(#a-data)"/>
+<rect x="581.6" y="222" width="86.9" height="20" rx="5" fill="#ffffff"/>
+<text x="625.0" y="236.3" font-size="12" fill="#1f2733" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">元数据走 Ray</text>
+<circle cx="66" cy="244" r="11" fill="#94a0ae"/>
+<text x="66" y="248.3" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">4</text>
+<path d="M450 288L797 288" fill="none" stroke="#d9822b" stroke-width="1.7" marker-end="url(#a-train)"/>
+<rect x="568.8" y="266" width="112.3" height="20" rx="5" fill="#ffffff"/>
+<text x="625.0" y="280.3" font-size="12" fill="#1f2733" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">张量走 NCCL 广播</text>
+<circle cx="66" cy="288" r="11" fill="#94a0ae"/>
+<text x="66" y="292.3" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">5</text>
+<path d="M150 332L797 332" fill="none" stroke="#7c5cd0" stroke-width="1.7" marker-end="url(#a-ctrl)"/>
+<rect x="445.0" y="310" width="60.0" height="20" rx="5" fill="#ffffff"/>
+<text x="475.0" y="324.3" font-size="12" fill="#1f2733" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">继续生成</text>
+<circle cx="66" cy="332" r="11" fill="#94a0ae"/>
+<text x="66" y="336.3" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">6</text>
+</svg>

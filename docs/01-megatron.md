@@ -12,19 +12,12 @@ Megatron 解决的问题是：一个模型放不进一张卡、一个 batch 也�
 
 入口是 [`pretrain_gpt.py`](https://github.com/NVIDIA/Megatron-LM/blob/ff7fe98d1575d9a9b7a676e6919e83e8aa011e3a/pretrain_gpt.py)，它只提供三样东西：怎么建模型、怎么取数据、怎么做一次前向（[`forward_step`](https://github.com/NVIDIA/Megatron-LM/blob/ff7fe98d1575d9a9b7a676e6919e83e8aa011e3a/pretrain_gpt.py#L213-L346)）。主流程在 [`pretrain`](https://github.com/NVIDIA/Megatron-LM/blob/ff7fe98d1575d9a9b7a676e6919e83e8aa011e3a/megatron/training/training.py#L1408-L2098)。
 
-```mermaid
-flowchart TD
-    A[pretrain] --> B[initialize_megatron<br/>建立各维度的进程组]
-    B --> C[setup_model_and_optimizer<br/>建模型, 包 Float16Module 和 DDP, 建优化器]
-    C --> D[train 循环]
-    D --> E[zero_grad_buffer<br/>清空连续梯度缓冲区]
-    E --> F[get_forward_backward_func<br/>选流水线调度函数]
-    F --> G[num_microbatches 次<br/>前向和反向, 梯度累加]
-    G --> H[finalize_model_grads<br/>收尾梯度同步和缩放]
-    H --> I[optimizer.step<br/>检查溢出, 裁剪, 更新, 参数 all-gather]
-    I --> J[学习率调度, 日志, 存档]
-    J --> D
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/megatron-step-dark.svg">
+    <img alt="Megatron 一步训练：初始化后循环执行清梯度、前向反向、梯度收尾、优化器更新、日志存档" src="images/megatron-step-light.svg">
+  </picture>
+</p>
 
 对应代码：
 
@@ -62,6 +55,13 @@ flowchart TD
 - PP 加虚拟段：[`forward_backward_pipelining_with_interleaving`](https://github.com/NVIDIA/Megatron-LM/blob/ff7fe98d1575d9a9b7a676e6919e83e8aa011e3a/megatron/core/pipeline_parallel/schedules.py#L1057-L2157)。
 
 1F1B 分三段：
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/megatron-1f1b-dark.svg">
+    <img alt="1F1B 流水线时间表：4 段、6 个 micro-batch，先预热前向，再一前一反，最后收尾反向" src="images/megatron-1f1b-light.svg">
+  </picture>
+</p>
 
 1. **预热**：只做前向。第 `r` 段预热 `pp - r - 1` 个 micro-batch，把后面的段喂满。
 2. **稳态**：一次前向配一次反向。好处是同时存活的激活数量被预热数限制住，不随 micro-batch 总数增长。
@@ -114,12 +114,12 @@ Column 接 Row 是固定搭配：中间结果保持切开状态，不用通信�
 
 [`DistributedOptimizer`](https://github.com/NVIDIA/Megatron-LM/blob/ff7fe98d1575d9a9b7a676e6919e83e8aa011e3a/megatron/core/optimizer/distrib_optimizer.py#L196-L3759) 是 ZeRO 一类的做法：每个 DP rank 只持有一段参数的优化器状态。
 
-```mermaid
-flowchart LR
-    G[完整的本地梯度] -->|reduce-scatter| S[自己负责的那段梯度]
-    S --> O[只更新这一段参数]
-    O -->|all-gather| P[完整参数]
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/megatron-optimizer-dark.svg">
+    <img alt="分布式优化器：梯度 reduce-scatter 后每个 rank 只更新自己的一段，再 all-gather 参数" src="images/megatron-optimizer-light.svg">
+  </picture>
+</p>
 
 - 分段计算在 [`DistributedOptimizer._build_model_gbuf_range`](https://github.com/NVIDIA/Megatron-LM/blob/ff7fe98d1575d9a9b7a676e6919e83e8aa011e3a/megatron/core/optimizer/distrib_optimizer.py#L341-L383)：直接按连续缓冲区的字节位置切，一个参数可以跨两个 rank。
 - 步进在 [`MixedPrecisionOptimizer.step`](https://github.com/NVIDIA/Megatron-LM/blob/ff7fe98d1575d9a9b7a676e6919e83e8aa011e3a/megatron/core/optimizer/optimizer.py#L1090-L1126)：取梯度并反缩放、检查溢出、裁剪、内层优化器更新、写回模型参数。
@@ -150,3 +150,11 @@ MoE 的前向在 [`MoELayer`](https://github.com/NVIDIA/Megatron-LM/blob/ff7fe98
 ## 没有读的部分
 
 Megatron-FSDP、各种 CP attention 后端、MTP、容错训练、Mamba 和多模态模型。
+
+---
+
+<div align="center">
+
+← [对比：调度与 KV 缓存](06-scheduler-and-kv-cache.md) &nbsp;·&nbsp; [目录](../README.md) &nbsp;·&nbsp; [verl](04-verl.md) →
+
+</div>

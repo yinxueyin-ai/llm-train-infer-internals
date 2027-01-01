@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 452" width="960" height="452" role="img">
+<title>8000 token 的长 prompt 到来时，vLLM 每步混合 decode 和 prefill，SGLang 默认先把 prefill 跑完</title><defs><marker id="a-line" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#7d8896"/></marker><marker id="a-infer" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#4c94e6"/></marker><marker id="a-train" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#dd8f3e"/></marker><marker id="a-data" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#38b28b"/></marker><marker id="a-ctrl" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#9479e0"/></marker><marker id="a-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#6b7683"/></marker></defs>
+<rect x=".75" y=".75" width="958.5" height="450.5" rx="14" fill="#0d1117" stroke="#30363d"/>
+<text x="30" y="40" font-size="15" fill="#e6edf3" text-anchor="start" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">vLLM</text>
+<text x="930" y="40" font-size="12.5" fill="#9aa6b2" text-anchor="end" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">每步都有输出，但每步变长</text>
+<rect x="120" y="56" width="122" height="116" rx="8" fill="#21262d" fill-opacity=".55"/>
+<text x="181.0" y="190" font-size="12" fill="#9aa6b2" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">第 1 步</text>
+<rect x="123" y="59" width="116" height="24" rx="6" fill="#12263d" stroke="#4c94e6" stroke-width="1.4"/>
+<text x="181.0" y="75.4" font-size="12.5" fill="#b5d6fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">30 个 decode</text>
+<rect x="123" y="86" width="116" height="83" rx="6" fill="#33220f" stroke="#dd8f3e" stroke-width="1.4"/>
+<text x="181.0" y="131.9" font-size="12.5" fill="#f8d2a5" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">prefill 2018</text>
+<rect x="252" y="56" width="122" height="116" rx="8" fill="#21262d" fill-opacity=".55"/>
+<text x="313.0" y="190" font-size="12" fill="#9aa6b2" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">第 2 步</text>
+<rect x="255" y="59" width="116" height="24" rx="6" fill="#12263d" stroke="#4c94e6" stroke-width="1.4"/>
+<text x="313.0" y="75.4" font-size="12.5" fill="#b5d6fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">30 个 decode</text>
+<rect x="255" y="86" width="116" height="83" rx="6" fill="#33220f" stroke="#dd8f3e" stroke-width="1.4"/>
+<text x="313.0" y="131.9" font-size="12.5" fill="#f8d2a5" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">prefill 2018</text>
+<rect x="384" y="56" width="122" height="116" rx="8" fill="#21262d" fill-opacity=".55"/>
+<text x="445.0" y="190" font-size="12" fill="#9aa6b2" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">第 3 步</text>
+<rect x="387" y="59" width="116" height="24" rx="6" fill="#12263d" stroke="#4c94e6" stroke-width="1.4"/>
+<text x="445.0" y="75.4" font-size="12.5" fill="#b5d6fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">30 个 decode</text>
+<rect x="387" y="86" width="116" height="83" rx="6" fill="#33220f" stroke="#dd8f3e" stroke-width="1.4"/>
+<text x="445.0" y="131.9" font-size="12.5" fill="#f8d2a5" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">prefill 2018</text>
+<rect x="516" y="56" width="122" height="116" rx="8" fill="#21262d" fill-opacity=".55"/>
+<text x="577.0" y="190" font-size="12" fill="#9aa6b2" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">第 4 步</text>
+<rect x="519" y="59" width="116" height="24" rx="6" fill="#12263d" stroke="#4c94e6" stroke-width="1.4"/>
+<text x="577.0" y="75.4" font-size="12.5" fill="#b5d6fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">30 个 decode</text>
+<rect x="519" y="86" width="116" height="83" rx="6" fill="#33220f" stroke="#dd8f3e" stroke-width="1.4"/>
+<text x="577.0" y="131.9" font-size="12.5" fill="#f8d2a5" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">prefill 1946</text>
+<rect x="648" y="56" width="122" height="116" rx="8" fill="#21262d" fill-opacity=".55"/>
+<text x="709.0" y="190" font-size="12" fill="#9aa6b2" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">第 5 步</text>
+<rect x="651" y="59" width="116" height="24" rx="6" fill="#12263d" stroke="#4c94e6" stroke-width="1.4"/>
+<text x="709.0" y="75.4" font-size="12.5" fill="#b5d6fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">31 个 decode</text>
+<rect x="780" y="56" width="122" height="116" rx="8" fill="#21262d" fill-opacity=".55"/>
+<text x="841.0" y="190" font-size="12" fill="#9aa6b2" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">第 6 步</text>
+<rect x="783" y="59" width="116" height="24" rx="6" fill="#12263d" stroke="#4c94e6" stroke-width="1.4"/>
+<text x="841.0" y="75.4" font-size="12.5" fill="#b5d6fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">31 个 decode</text>
+<text x="30" y="119" font-size="12" fill="#9aa6b2" text-anchor="start" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">每步算什么</text>
+<text x="30" y="238" font-size="15" fill="#e6edf3" text-anchor="start" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">SGLang 默认</text>
+<text x="930" y="238" font-size="12.5" fill="#9aa6b2" text-anchor="end" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">长 prompt 先算完，其他请求停顿</text>
+<rect x="120" y="254" width="122" height="116" rx="8" fill="#21262d" fill-opacity=".55"/>
+<text x="181.0" y="388" font-size="12" fill="#9aa6b2" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">第 1 步</text>
+<rect x="123" y="257" width="116" height="110" rx="6" fill="#33220f" stroke="#dd8f3e" stroke-width="1.4"/>
+<text x="181.0" y="316.4" font-size="12.5" fill="#f8d2a5" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">prefill 2048</text>
+<rect x="252" y="254" width="122" height="116" rx="8" fill="#21262d" fill-opacity=".55"/>
+<text x="313.0" y="388" font-size="12" fill="#9aa6b2" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">第 2 步</text>
+<rect x="255" y="257" width="116" height="110" rx="6" fill="#33220f" stroke="#dd8f3e" stroke-width="1.4"/>
+<text x="313.0" y="316.4" font-size="12.5" fill="#f8d2a5" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">prefill 2048</text>
+<rect x="384" y="254" width="122" height="116" rx="8" fill="#21262d" fill-opacity=".55"/>
+<text x="445.0" y="388" font-size="12" fill="#9aa6b2" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">第 3 步</text>
+<rect x="387" y="257" width="116" height="110" rx="6" fill="#33220f" stroke="#dd8f3e" stroke-width="1.4"/>
+<text x="445.0" y="316.4" font-size="12.5" fill="#f8d2a5" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">prefill 2048</text>
+<rect x="516" y="254" width="122" height="116" rx="8" fill="#21262d" fill-opacity=".55"/>
+<text x="577.0" y="388" font-size="12" fill="#9aa6b2" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">第 4 步</text>
+<rect x="519" y="257" width="116" height="110" rx="6" fill="#33220f" stroke="#dd8f3e" stroke-width="1.4"/>
+<text x="577.0" y="316.4" font-size="12.5" fill="#f8d2a5" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">prefill 1856</text>
+<rect x="648" y="254" width="122" height="116" rx="8" fill="#21262d" fill-opacity=".55"/>
+<text x="709.0" y="388" font-size="12" fill="#9aa6b2" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">第 5 步</text>
+<rect x="651" y="257" width="116" height="24" rx="6" fill="#12263d" stroke="#4c94e6" stroke-width="1.4"/>
+<text x="709.0" y="273.4" font-size="12.5" fill="#b5d6fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">31 个 decode</text>
+<rect x="780" y="254" width="122" height="116" rx="8" fill="#21262d" fill-opacity=".55"/>
+<text x="841.0" y="388" font-size="12" fill="#9aa6b2" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">第 6 步</text>
+<rect x="783" y="257" width="116" height="24" rx="6" fill="#12263d" stroke="#4c94e6" stroke-width="1.4"/>
+<text x="841.0" y="273.4" font-size="12.5" fill="#b5d6fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">31 个 decode</text>
+<text x="30" y="317" font-size="12" fill="#9aa6b2" text-anchor="start" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">每步算什么</text>
+<text x="480" y="424" font-size="12.5" fill="#9aa6b2" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">假设 30 个请求在生成，来了一个 8000 token 的 prompt，每步预算 2048。按调度规则推算，不是实测。</text>
+</svg>

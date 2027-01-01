@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 310" width="960" height="310" role="img">
+<title>SGLang 进程结构：TokenizerManager、Scheduler、Detokenizer 组成一个环</title><defs><marker id="a-line" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#7d8896"/></marker><marker id="a-infer" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#4c94e6"/></marker><marker id="a-train" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#dd8f3e"/></marker><marker id="a-data" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#38b28b"/></marker><marker id="a-ctrl" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#9479e0"/></marker><marker id="a-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#6b7683"/></marker></defs>
+<rect x=".75" y=".75" width="958.5" height="308.5" rx="14" fill="#0d1117" stroke="#30363d"/>
+<rect x="30" y="34" width="230" height="166" rx="13" fill="#1b2129" fill-opacity=".38" stroke="#6b7683" stroke-opacity=".55" stroke-width="1.1"/>
+<text x="45" y="57" font-size="13" fill="#ccd5df" text-anchor="start" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">主进程</text>
+<rect x="48" y="72" width="194" height="42" rx="9" fill="#1b2129" stroke="#6b7683" stroke-width="1.4"/>
+<text x="145.0" y="98.1" font-size="14.5" fill="#ccd5df" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">HTTP 服务</text>
+<rect x="48" y="128" width="194" height="56" rx="9" fill="#1b2129" stroke="#6b7683" stroke-width="1.4"/>
+<text x="145.0" y="152.1" font-size="14.5" fill="#ccd5df" text-anchor="middle" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',monospace">TokenizerManager</text>
+<text x="145.0" y="171.1" font-size="12" fill="#9aa6b2" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">分词，请求状态</text>
+<rect x="350" y="34" width="300" height="166" rx="13" fill="#12263d" fill-opacity=".38" stroke="#4c94e6" stroke-opacity=".55" stroke-width="1.1"/>
+<text x="365" y="57" font-size="13" fill="#b5d6fb" text-anchor="start" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">Scheduler 进程，每个 rank 一个</text>
+<rect x="368" y="72" width="264" height="42" rx="9" fill="#241c3d" stroke="#9479e0" stroke-width="1.4"/>
+<text x="500.0" y="98.1" font-size="14.5" fill="#d5c8fb" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">事件循环</text>
+<rect x="368" y="128" width="126" height="56" rx="9" fill="#0f2d25" stroke="#38b28b" stroke-width="1.4"/>
+<text x="431.0" y="152.1" font-size="14.5" fill="#a9e6d1" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">Radix 缓存</text>
+<text x="431.0" y="171.1" font-size="12" fill="#9aa6b2" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">前缀复用</text>
+<rect x="506" y="128" width="126" height="56" rx="9" fill="#12263d" stroke="#4c94e6" stroke-width="1.4"/>
+<text x="569.0" y="152.1" font-size="14.5" fill="#b5d6fb" text-anchor="middle" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',monospace">ModelRunner</text>
+<text x="569.0" y="171.1" font-size="12" fill="#9aa6b2" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">前向，采样</text>
+<rect x="740" y="34" width="190" height="166" rx="13" fill="#1b2129" fill-opacity=".38" stroke="#6b7683" stroke-opacity=".55" stroke-width="1.1"/>
+<text x="755" y="57" font-size="13" fill="#ccd5df" text-anchor="start" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">Detokenizer 进程</text>
+<rect x="758" y="90" width="154" height="72" rx="9" fill="#1b2129" stroke="#6b7683" stroke-width="1.4"/>
+<text x="835.0" y="122.1" font-size="14.5" fill="#ccd5df" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">增量反分词</text>
+<text x="835.0" y="141.1" font-size="12" fill="#9aa6b2" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">token 变文字</text>
+<path d="M260 118L347 118" fill="none" stroke="#9479e0" stroke-width="1.7" marker-end="url(#a-ctrl)"/>
+<rect x="281.2" y="88" width="45.6" height="20" rx="5" fill="#0d1117"/>
+<text x="304" y="102.3" font-size="12" fill="#9aa6b2" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">token</text>
+<path d="M650 118L737 118" fill="none" stroke="#9479e0" stroke-width="1.7" marker-end="url(#a-ctrl)"/>
+<rect x="661.8" y="88" width="64.3" height="20" rx="5" fill="#0d1117"/>
+<text x="694" y="102.3" font-size="12" fill="#9aa6b2" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">新 token</text>
+<path d="M835 200L835 249Q835 258 826 258L154 258Q145 258 145 249L145 203" fill="none" stroke="#9479e0" stroke-width="1.7" marker-end="url(#a-ctrl)"/>
+<rect x="448.0" y="248" width="84.0" height="20" rx="5" fill="#0d1117"/>
+<text x="490" y="262.3" font-size="12" fill="#d5c8fb" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">文字流式返回</text>
+<text x="490" y="288" font-size="12" fill="#9aa6b2" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">进程之间都用 ZMQ 通信</text>
+</svg>

@@ -6,22 +6,12 @@ SGLang 和 vLLM 解决同一个问题，但出发点不同。它把所有请求�
 
 ## 1. 进程结构
 
-```mermaid
-flowchart LR
-    subgraph M[主进程]
-        H[HTTP 服务] --> T[TokenizerManager<br/>分词, 请求状态]
-    end
-    subgraph S[Scheduler 进程, 每个 TP/PP rank 一个]
-        SC[事件循环] --> CA[Radix 缓存]
-        SC --> MR[ModelRunner<br/>前向和采样]
-    end
-    subgraph D[Detokenizer 进程]
-        DT[增量反分词]
-    end
-    T -->|ZMQ| SC
-    SC -->|ZMQ| DT
-    DT -->|ZMQ| T
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/sglang-process-dark.svg">
+    <img alt="SGLang 进程结构：TokenizerManager、Scheduler、Detokenizer 组成一个环" src="images/sglang-process-light.svg">
+  </picture>
+</p>
 
 三个进程形成一个环：[`TokenizerManager`](https://github.com/sgl-project/sglang/blob/d701c8d986b9ae9981e9c55534a82df1302777ce/python/sglang/srt/managers/tokenizer_manager.py#L819-L6697) → [`Scheduler`](https://github.com/sgl-project/sglang/blob/d701c8d986b9ae9981e9c55534a82df1302777ce/python/sglang/srt/managers/scheduler.py#L617-L8847) → [`DetokenizerManager`](https://github.com/sgl-project/sglang/blob/d701c8d986b9ae9981e9c55534a82df1302777ce/python/sglang/srt/managers/detokenizer_manager.py#L80-L508) → 回到 TokenizerManager。启动逻辑在 [`Engine`](https://github.com/sgl-project/sglang/blob/d701c8d986b9ae9981e9c55534a82df1302777ce/python/sglang/srt/entrypoints/engine.py#L272-L2062)。
 
@@ -33,16 +23,12 @@ flowchart LR
 
 默认的是 [`Scheduler.event_loop_overlap`](https://github.com/sgl-project/sglang/blob/d701c8d986b9ae9981e9c55534a82df1302777ce/python/sglang/srt/managers/scheduler.py#L2660-L2733)，把 CPU 的工作和 GPU 重叠起来：
 
-```mermaid
-sequenceDiagram
-    participant CPU as 调度器
-    participant GPU
-    CPU->>GPU: 启动批次 N
-    Note over CPU: 处理批次 N-1 的结果<br/>（停止判断, 流式输出, 更新缓存）
-    Note over CPU: 收请求, 组批次 N+1
-    CPU->>GPU: 启动批次 N+1（输入 token 还在 GPU 上）
-    Note over CPU: 处理批次 N 的结果
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/sglang-overlap-dark.svg">
+    <img alt="普通循环中 GPU 会等待 CPU；重叠循环中 CPU 在 GPU 计算时完成上一批收尾和下一批调度" src="images/sglang-overlap-light.svg">
+  </picture>
+</p>
 
 难点是批次 N+1 的输入就是批次 N 的输出，而 CPU 还没见过它。解决办法是 [`FutureMap`](https://github.com/sgl-project/sglang/blob/d701c8d986b9ae9981e9c55534a82df1302777ce/python/sglang/srt/managers/overlap_utils.py#L315-L915)：采样结果留在 GPU 的一块缓冲区里，下一批的输入只记录“去哪个位置取”，真正前向前由 [`resolve_forward_inputs`](https://github.com/sgl-project/sglang/blob/d701c8d986b9ae9981e9c55534a82df1302777ce/python/sglang/srt/managers/overlap_utils.py#L134-L181) 在 GPU 上填好。
 
@@ -127,3 +113,11 @@ decode 前 [`Scheduler._resolve_decode_pressure`](https://github.com/sgl-project
 ## 没有读的部分
 
 PD 分离、投机解码、路由器（sgl-router）、DP 控制器细节、多模态。
+
+---
+
+<div align="center">
+
+← [vLLM](02-vllm.md) &nbsp;·&nbsp; [目录](../README.md) &nbsp;·&nbsp; [TensorRT-LLM](08-tensorrt-llm.md) →
+
+</div>

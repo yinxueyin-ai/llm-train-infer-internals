@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img">
+<title>六个框架的关系：verl 可对接多种训练和推理后端，slime 固定使用 Megatron-LM 和 SGLang</title><defs><marker id="a-line" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#7b8794"/></marker><marker id="a-infer" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#3b82d6"/></marker><marker id="a-train" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#d9822b"/></marker><marker id="a-data" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#2a9d78"/></marker><marker id="a-ctrl" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#7c5cd0"/></marker><marker id="a-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#94a0ae"/></marker></defs>
+<rect x=".75" y=".75" width="958.5" height="428.5" rx="14" fill="#ffffff" stroke="#d8dee6"/>
+<rect x="30" y="28" width="900" height="64" rx="9" fill="#f0ebfc" stroke="#7c5cd0" stroke-width="1.4"/>
+<text x="480.0" y="57.3" font-size="18" fill="#49308f" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">verl</text>
+<text x="480.0" y="76.3" font-size="12" fill="#5b6675" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">RL 后训练框架：训练和推理后端都可以换</text>
+<rect x="30" y="142" width="330" height="140" rx="13" fill="#fdf0e1" fill-opacity=".38" stroke="#d9822b" stroke-opacity=".55" stroke-width="1.1"/>
+<text x="45" y="165" font-size="13" fill="#874508" text-anchor="start" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">训练</text>
+<rect x="440" y="142" width="490" height="140" rx="13" fill="#e8f1fd" fill-opacity=".38" stroke="#3b82d6" stroke-opacity=".55" stroke-width="1.1"/>
+<text x="455" y="165" font-size="13" fill="#164a86" text-anchor="start" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">推理</text>
+<rect x="46" y="180" width="142" height="82" rx="9" fill="#f3f5f8" stroke="#94a0ae" stroke-width="1.4"/>
+<text x="117.0" y="217.6" font-size="16" fill="#3a4552" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">FSDP 等</text>
+<text x="117.0" y="236.6" font-size="12" fill="#5b6675" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">其他训练后端</text>
+<rect x="202" y="180" width="142" height="82" rx="9" fill="#fdf0e1" stroke="#d9822b" stroke-width="1.4"/>
+<text x="273.0" y="217.6" font-size="16" fill="#874508" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">Megatron-LM</text>
+<text x="273.0" y="236.6" font-size="12" fill="#5b6675" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">大规模并行训练</text>
+<rect x="456" y="180" width="144" height="82" rx="9" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="528.0" y="217.6" font-size="16" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">SGLang</text>
+<text x="528.0" y="236.6" font-size="12" fill="#5b6675" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">前缀复用优先</text>
+<rect x="613" y="180" width="144" height="82" rx="9" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="685.0" y="217.6" font-size="16" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">vLLM</text>
+<text x="685.0" y="236.6" font-size="12" fill="#5b6675" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">统一 token 预算</text>
+<rect x="770" y="180" width="144" height="82" rx="9" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="842.0" y="217.6" font-size="16" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">TensorRT-LLM</text>
+<text x="842.0" y="236.6" font-size="12" fill="#5b6675" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">NVIDIA 官方引擎</text>
+<rect x="30" y="338" width="900" height="64" rx="9" fill="#f0ebfc" stroke="#7c5cd0" stroke-width="1.4"/>
+<text x="480.0" y="367.3" font-size="18" fill="#49308f" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">slime</text>
+<text x="480.0" y="386.3" font-size="12" fill="#5b6675" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">RL 后训练框架：固定用 Megatron-LM 和 SGLang，代码最短</text>
+<path d="M117 92L117 177" fill="none" stroke="#7c5cd0" stroke-width="1.7" marker-end="url(#a-ctrl)"/>
+<path d="M273 92L273 177" fill="none" stroke="#7c5cd0" stroke-width="1.7" marker-end="url(#a-ctrl)"/>
+<path d="M528 92L528 177" fill="none" stroke="#7c5cd0" stroke-width="1.7" marker-end="url(#a-ctrl)"/>
+<path d="M685 92L685 177" fill="none" stroke="#7c5cd0" stroke-width="1.7" marker-end="url(#a-ctrl)"/>
+<path d="M842 92L842 177" fill="none" stroke="#7c5cd0" stroke-width="1.7" marker-end="url(#a-ctrl)"/>
+<path d="M273 338L273 265" fill="none" stroke="#7c5cd0" stroke-width="1.7" marker-end="url(#a-ctrl)"/>
+<path d="M528 338L528 265" fill="none" stroke="#7c5cd0" stroke-width="1.7" marker-end="url(#a-ctrl)"/>
+<path d="M360 200L437 200" fill="none" stroke="#d9822b" stroke-width="1.7" marker-end="url(#a-train)"/>
+<text x="399" y="191" font-size="12" fill="#874508" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">新权重</text>
+<path d="M440 242L363 242" fill="none" stroke="#3b82d6" stroke-width="1.7" marker-end="url(#a-infer)"/>
+<text x="401" y="261" font-size="12" fill="#164a86" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">样本</text>
+</svg>

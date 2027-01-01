@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" role="img">
+<title>vLLM 进程结构：前端进程、EngineCore 进程、每张卡一个 Worker 进程</title><defs><marker id="a-line" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#7b8794"/></marker><marker id="a-infer" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#3b82d6"/></marker><marker id="a-train" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#d9822b"/></marker><marker id="a-data" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#2a9d78"/></marker><marker id="a-ctrl" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#7c5cd0"/></marker><marker id="a-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#94a0ae"/></marker></defs>
+<rect x=".75" y=".75" width="958.5" height="298.5" rx="14" fill="#ffffff" stroke="#d8dee6"/>
+<rect x="30" y="34" width="250" height="232" rx="13" fill="#f3f5f8" fill-opacity=".38" stroke="#94a0ae" stroke-opacity=".55" stroke-width="1.1"/>
+<text x="45" y="57" font-size="13" fill="#3a4552" text-anchor="start" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">前端进程</text>
+<rect x="50" y="74" width="210" height="64" rx="9" fill="#f3f5f8" stroke="#94a0ae" stroke-width="1.4"/>
+<text x="155.0" y="102.1" font-size="14.5" fill="#3a4552" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">HTTP 服务</text>
+<text x="155.0" y="121.1" font-size="12" fill="#5b6675" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">接收请求，流式返回</text>
+<rect x="50" y="178" width="210" height="68" rx="9" fill="#f3f5f8" stroke="#94a0ae" stroke-width="1.4"/>
+<text x="155.0" y="208.1" font-size="14.5" fill="#3a4552" text-anchor="middle" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',monospace">AsyncLLM</text>
+<text x="155.0" y="227.1" font-size="12" fill="#5b6675" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">分词，反分词，停止词</text>
+<path d="M155 138L155 175" fill="none" stroke="#7b8794" stroke-width="1.7" marker-start="url(#a-line)" marker-end="url(#a-line)"/>
+<rect x="365" y="34" width="250" height="232" rx="13" fill="#f0ebfc" fill-opacity=".38" stroke="#7c5cd0" stroke-opacity=".55" stroke-width="1.1"/>
+<text x="380" y="57" font-size="13" fill="#49308f" text-anchor="start" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">EngineCore 进程</text>
+<rect x="385" y="74" width="210" height="64" rx="9" fill="#f0ebfc" stroke="#7c5cd0" stroke-width="1.4"/>
+<text x="490.0" y="102.1" font-size="14.5" fill="#49308f" text-anchor="middle" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',monospace">run_busy_loop</text>
+<text x="490.0" y="121.1" font-size="12" fill="#5b6675" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">调度器，KV 管理</text>
+<rect x="385" y="178" width="210" height="68" rx="9" fill="#f0ebfc" stroke="#7c5cd0" stroke-width="1.4"/>
+<text x="490.0" y="208.1" font-size="14.5" fill="#49308f" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">收发线程</text>
+<text x="490.0" y="227.1" font-size="12" fill="#5b6675" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">输入队列，输出队列</text>
+<path d="M490 138L490 175" fill="none" stroke="#7b8794" stroke-width="1.7" marker-start="url(#a-line)" marker-end="url(#a-line)"/>
+<rect x="710" y="34" width="220" height="232" rx="13" fill="#e8f1fd" fill-opacity=".38" stroke="#3b82d6" stroke-opacity=".55" stroke-width="1.1"/>
+<text x="725" y="57" font-size="13" fill="#164a86" text-anchor="start" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">每张卡一个 Worker 进程</text>
+<rect x="748" y="88" width="158" height="150" rx="9" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="827.0" y="168.1" font-size="14.5" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif"></text>
+<rect x="741" y="81" width="158" height="150" rx="9" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="820.0" y="161.1" font-size="14.5" fill="#164a86" text-anchor="middle" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif"></text>
+<rect x="734" y="74" width="158" height="150" rx="9" fill="#e8f1fd" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="813.0" y="136.1" font-size="14.5" fill="#164a86" text-anchor="middle" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',monospace">GPUModelRunner</text>
+<text x="813.0" y="155.1" font-size="12" fill="#5b6675" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">前向</text>
+<text x="813.0" y="173.1" font-size="12" fill="#5b6675" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">采样</text>
+<path d="M260 212L382 212" fill="none" stroke="#7b8794" stroke-width="1.7" marker-start="url(#a-line)" marker-end="url(#a-line)"/>
+<rect x="305.9" y="202" width="32.2" height="20" rx="5" fill="#ffffff"/>
+<text x="322" y="216.3" font-size="12" fill="#5b6675" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">ZMQ</text>
+<path d="M595 106L731 106" fill="none" stroke="#7b8794" stroke-width="1.7" marker-start="url(#a-line)" marker-end="url(#a-line)"/>
+<rect x="633.0" y="76" width="60.0" height="20" rx="5" fill="#ffffff"/>
+<text x="663" y="90.3" font-size="12" fill="#5b6675" text-anchor="middle" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Zen Hei',sans-serif">共享内存</text>
+</svg>

@@ -6,21 +6,12 @@ slime 选了和 verl 相反的路：不抽象后端，训练固定用 Megatron�
 
 [`train.py`](https://github.com/THUDM/slime/blob/d07f0eb18a951beb0c6883d52d00d19fae854685/train.py) 里的循环可以直接当流程图看：
 
-```mermaid
-flowchart TD
-    Z[启动: 先同步一次权重<br/>保证推理引擎和训练模型一致] --> A
-    A[rollout_manager.generate<br/>生成一批带奖励的样本] --> B[可选: 推理引擎让出显存]
-    B --> C{有 critic?}
-    C -->|有| D[critic 先算 value 并训练<br/>value 传给 actor]
-    C -->|没有| E
-    D --> E[actor 训练]
-    E --> F[按周期存档]
-    F --> G[训练侧让出显存]
-    G --> H[恢复推理权重显存]
-    H --> I[暂停准入, 同步权重, 恢复准入]
-    I --> J[恢复 KV 显存]
-    J --> A
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/slime-loop-dark.svg">
+    <img alt="slime 主循环：生成、让出显存、训练、存档、恢复推理权重、同步、恢复 KV" src="images/slime-loop-light.svg">
+  </picture>
+</p>
 
 - 共卡时靠“让出”和“恢复”错开显存，先恢复权重、同步完再恢复 KV，道理和 verl 一样。
 - 第一次同步在训练之前，所以推理引擎启动时加载什么权重不重要。
@@ -101,22 +92,12 @@ loss 在 [`policy_loss_function`](https://github.com/THUDM/slime/blob/d07f0eb18a
 
 分开部署的过程：
 
-```mermaid
-sequenceDiagram
-    participant T as 训练侧 rank 0
-    participant S as 每个 PP 段的发送 rank
-    participant E as SGLang 引擎
-    T->>E: pause_generation（abort 或 in_place）
-    opt 本次需要清缓存
-        T->>E: flush_cache
-    end
-    loop 先普通参数, 再专家参数, 每次一桶
-        S->>S: 收齐 TP 切片, 转成 HF 格式
-        S->>E: 元数据走 Ray
-        S->>E: 张量走 NCCL 广播
-    end
-    T->>E: continue_generation
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/slime-sync-dark.svg">
+    <img alt="slime 分开部署时的权重同步时序" src="images/slime-sync-light.svg">
+  </picture>
+</p>
 
 两个设计点：
 
@@ -130,3 +111,11 @@ slime 的 Dockerfile 固定了 SGLang v0.5.21 和一个特定的 Megatron commit
 ## 没有读的部分
 
 各插件和示例、增量权重同步内部、路由重放的细节、容错恢复。
+
+---
+
+<div align="center">
+
+← [verl](04-verl.md) &nbsp;·&nbsp; [目录](../README.md) &nbsp;·&nbsp; [对比：一步 RL 与权重同步](07-rl-step-and-weight-sync.md) →
+
+</div>
