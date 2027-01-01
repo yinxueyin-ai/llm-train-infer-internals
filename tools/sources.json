@@ -1,0 +1,7 @@
+{
+  "sglang":      {"repo": "sgl-project/sglang",    "sha": "d701c8d986b9ae9981e9c55534a82df1302777ce"},
+  "vllm":        {"repo": "vllm-project/vllm",     "sha": "2bd4b40edc0d99aff90c8cb5eb1e98f8824eab68"},
+  "verl":        {"repo": "verl-project/verl",     "sha": "5444681aca8382dab4839aa9dfced1d44dcd6893"},
+  "Megatron-LM": {"repo": "NVIDIA/Megatron-LM",    "sha": "ff7fe98d1575d9a9b7a676e6919e83e8aa011e3a"},
+  "slime":       {"repo": "THUDM/slime",           "sha": "d07f0eb18a951beb0c6883d52d00d19fae854685"}
+}
